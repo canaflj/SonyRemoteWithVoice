@@ -801,7 +801,8 @@ def scan_clamav(apks: list[Path], res: Results, use_docker: str) -> dict:
         res.check("malware_clamav", "skipped", "clamscan not installed and Docker not running")
         res.add(WARN, "malware", "ClamAV scan did not run (install ClamAV or start Docker)")
         return out
-    out["version"] = ver.strip().splitlines()[-1] if ver.strip() else "unknown"
+    # Docker may print pull progress around the version line; keep only "ClamAV x.y.z/db/date".
+    out["version"] = next((l.strip() for l in ver.splitlines() if l.strip().startswith("ClamAV ")), "unknown")
     res.tools["ClamAV"] = out["version"]
     rc, text = run(cmd_prefix + ["--stdout", "--no-summary", "--scan-archive=yes", "--alert-broken=no"] + paths, 1800)
     status = "pass"
