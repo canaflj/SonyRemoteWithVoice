@@ -1,0 +1,40 @@
+{
+  "_comment": "What the release APK is allowed to contain. verify_apk.py fails the release on any dangerous permission not listed here, and warns on any other unlisted permission or exported component. Edit only after reviewing why a new entry appeared (e.g. a new Flutter plugin).",
+  "package": "app.braviaremote.bravia_remote",
+  "min_target_sdk": 34,
+  "permissions": {
+    "android.permission.INTERNET": {
+      "protection": "normal",
+      "why": "Opens TLS connections to the TV on the local network (ports 6466/6467). Required by the Android TV Remote v2 protocol."
+    },
+    "android.permission.RECORD_AUDIO": {
+      "protection": "dangerous",
+      "why": "Voice control. Requested at runtime on the first microphone tap only; one utterance at a time; audio is not stored."
+    },
+    "app.braviaremote.bravia_remote.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION": {
+      "protection": "signature",
+      "why": "Added automatically by AndroidX Core (ContextCompat.registerReceiver). Signature-level, own-package only; grants nothing to other apps."
+    }
+  },
+  "exported_components": {
+    "app.braviaremote.bravia_remote.MainActivity": {
+      "type": "activity",
+      "why": "Launcher activity (MAIN/LAUNCHER). Must be exported to appear on the home screen."
+    },
+    "androidx.profileinstaller.ProfileInstallReceiver": {
+      "type": "receiver",
+      "why": "AndroidX ProfileInstaller (startup performance). Guarded by android.permission.DUMP, which only the system/adb shell holds."
+    }
+  },
+  "expected_native_libs": [
+    "libapp.so",
+    "libflutter.so",
+    "libdartjni.so",
+    "libdatastore_shared_counter.so"
+  ],
+  "required_application_flags": {
+    "debuggable": false,
+    "allowBackup": false,
+    "usesCleartextTraffic": false
+  }
+}

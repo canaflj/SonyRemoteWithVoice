@@ -1,0 +1,151 @@
+# Release security gate.
+#
+# The APKs are built and signed on the maintainer's PC (the signing key never
+# leaves it). This workflow only VERIFIES them:
+#   1. Upload the APKs to a DRAFT GitHub release (tag v<versionName>).
+#   2. Actions -> "Release security gate" -> Run workflow -> enter the tag.
+#   3. PASS: SHA256SUMS.txt and APK_SECURITY_REPORT.md are attached and the
+#      draft is published. WARNING/FAIL: the release stays a draft; read the
+#      report in the run summary or the "apk-security-report" artifact.
+# See docs/SECURITY_VERIFICATION.md.
+
+name: Release security gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify, e.g. v0.2.0 (APKs must already be uploaded to the draft release)"
+        required: true
+        type: string
+      publish:
+        description: "Publish the draft release when the result is PASS"
+        type: boolean
+        default: true
+      accept_warnings:
+        description: "Also publish on WARNING (only after reading the report of a previous run)"
+        type: boolean
+        default: false
+      vt_upload:
+        description: "Upload APKs unknown to VirusTotal (shares the binary with VirusTotal and its partners)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # read draft releases, attach reports, publish the draft
+
+concurrency:
+  group: release-security-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Check out verification scripts and policy
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate tag
+        run: |
+          if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag must look like v1.2.3, got '$TAG'"
+            exit 1
+          fi
+
+      - name: Download APKs from the release
+        id: release
+        run: |
+          gh release view "$TAG" --repo "$REPO" --json isDraft,name,assets > release.json
+          echo "draft=$(jq -r .isDraft release.json)" >> "$GITHUB_OUTPUT"
+          echo "Release '$(jq -r .name release.json)' draft=$(jq -r .isDraft release.json)"
+          jq -r '.assets[] | "\(.name)  \(.size) bytes"' release.json
+          mkdir -p apks expected
+          gh release download "$TAG" --repo "$REPO" --pattern '*.apk' --dir apks
+          if jq -e '.assets[] | select(.name == "SHA256SUMS.txt")' release.json > /dev/null; then
+            gh release download "$TAG" --repo "$REPO" --pattern 'SHA256SUMS.txt' --dir expected
+          fi
+
+      - name: Size baseline from the previous published release
+        run: |
+          prev=$(gh release list --repo "$REPO" --exclude-drafts --limit 20 --json tagName \
+                 --jq "[.[] | select(.tagName != \"$TAG\")][0].tagName // empty")
+          if [ -n "$prev" ]; then
+            echo "Previous release: $prev"
+            gh release view "$prev" --repo "$REPO" --json assets --jq '
+              [.assets[] | select(.name | endswith(".apk"))
+               | {key: (.name | capture("-(?<v>universal|arm64|armv7|x86_64)\\.apk$").v), value: .size}]
+              | from_entries' > baseline.json
+            cat baseline.json
+          else
+            echo "No previous release; size check skipped."
+          fi
+
+      - name: Verify APKs
+        id: verify
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          VT_UPLOAD: ${{ inputs.vt_upload }}
+        run: |
+          args=(--apks apks --out security-out --tag "$TAG")
+          [ -f baseline.json ] && args+=(--baseline baseline.json)
+          [ -f expected/SHA256SUMS.txt ] && args+=(--expected-sums expected/SHA256SUMS.txt)
+          [ "$VT_UPLOAD" = "true" ] && args+=(--vt-upload)
+          set +e
+          python3 -I tool/security/verify_apk.py "${args[@]}"
+          rc=$?
+          set -e
+          echo "exit code $rc"
+          if [ -f security-out/APK_SECURITY_REPORT.md ]; then
+            cat security-out/APK_SECURITY_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apk-security-report-${{ inputs.tag }}
+          path: security-out/
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Publish draft release
+        if: >-
+          inputs.publish &&
+          (steps.verify.outputs.result == 'PASS' ||
+           (steps.verify.outputs.result == 'WARNING' && inputs.accept_warnings))
+        env:
+          IS_DRAFT: ${{ steps.release.outputs.draft }}
+        run: |
+          if [ "$IS_DRAFT" != "true" ]; then
+            echo "::notice::$TAG is already published; nothing changed."
+            exit 0
+          fi
+          gh release upload "$TAG" --repo "$REPO" --clobber \
+            security-out/SHA256SUMS.txt security-out/APK_SECURITY_REPORT.md
+          gh release edit "$TAG" --repo "$REPO" --draft=false
+          echo "::notice::$TAG published."
+
+      - name: Gate
+        env:
+          RESULT: ${{ steps.verify.outputs.result }}
+          ACCEPT: ${{ inputs.accept_warnings }}
+        run: |
+          case "$RESULT" in
+            PASS) echo "Security gate: PASS" ;;
+            WARNING)
+              if [ "$ACCEPT" = "true" ]; then
+                echo "::warning::Security gate: WARNING (accepted by the maintainer)"
+              else
+                echo "::error::Security gate: WARNING - release NOT published. Read the report; if every item is acceptable, re-run with accept_warnings."
+                exit 1
+              fi ;;
+            FAIL) echo "::error::Security gate: FAIL - release NOT published. See the report."; exit 1 ;;
+            *) echo "::error::Verification did not produce a result."; exit 1 ;;
+          esac

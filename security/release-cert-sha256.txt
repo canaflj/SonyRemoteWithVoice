@@ -1,0 +1,6 @@
+# SHA-256 of the PUBLIC release signing certificate (not a secret).
+# CN=canaflj, O=SonyRemoteWithVoice, C=PH  (RSA 4096)
+# Read from the v0.1.0 APK with: apksigner verify --print-certs <apk>
+# Every published APK must be signed with this certificate, otherwise
+# Android refuses to install it as an update and the release gate fails.
+15c5f9c84b2b6693da6c7a46150501a18669e1273e911693a8d67ceaa7aa6e5e

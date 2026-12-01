@@ -1,0 +1,26 @@
+{
+  "_comment": "Findings that a human reviewed and explained. verify_apk.py turns these from WARNING/FAIL into notes. Add an entry only with a real reason; never accept a secret that is real. Reviewed for v0.1.0 on 2026-12-01.",
+  "hosts": {
+    "www.youtube.com": "App registry: deep link the TV opens for 'open YouTube' (sent to the TV, never fetched by the phone).",
+    "www.netflix.com": "App registry: deep link the TV opens for 'open Netflix' (sent to the TV, never fetched by the phone).",
+    "api.flutter.dev": "Flutter framework error/help text. Not contacted.",
+    "docs.flutter.dev": "Flutter framework and engine error/help text. Not contacted.",
+    "pub.dev": "Flutter framework error/help text. Not contacted.",
+    "github.com": "Issue/source links inside Flutter, Kotlin and AndroidX error messages. Not contacted.",
+    "dartbug.com": "Dart VM error-message links. Not contacted.",
+    "android.googlesource.com": "Source links embedded by the NDK/LLVM toolchain. Not contacted.",
+    "llvm.googlesource.com": "LLVM toolchain identification string. Not contacted.",
+    "developer.android.com": "AndroidX error-message documentation links. Not contacted.",
+    "issuetracker.google.com": "AndroidX error-message bug links. Not contacted.",
+    "youtrack.jetbrains.com": "Kotlin coroutines error-message bug links. Not contacted.",
+    "ns.adobe.com": "XMP namespace in AndroidX ExifInterface. An XML identifier, not contacted.",
+    "www.w3.org": "XML/SVG namespace identifiers in the Flutter engine. Not contacted.",
+    "www.unicode.org": "ICU/Unicode reference strings in the Flutter engine. Not contacted."
+  },
+  "code_markers": {
+    "Ljavax/net/ssl/X509TrustManager;": "TlsSocketBridge.PinningTrustManager: pins the TV's certificate SHA-256 inside the handshake (TOFU during pairing, which the pairing secret then authenticates). It does not trust everything. See docs/security.md."
+  },
+  "secrets": {},
+  "vulnerabilities": {},
+  "mobsf": {}
+}

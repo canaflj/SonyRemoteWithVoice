@@ -8,6 +8,8 @@ An ad-free Android phone remote for **Sony BRAVIA and other Android TV / Google 
 
 **[⬇ Download the latest APK](https://github.com/canaflj/SonyRemoteWithVoice/releases/latest)**. Not sure which file to pick? Choose the **universal** one. Open it on your Android phone and allow "install unknown apps" if Android asks.
 
+Every release includes `SHA256SUMS.txt`. Starting with v0.2.0, each release must also pass an automated security check before it is published, and includes the resulting `APK_SECURITY_REPORT.md`. The check covers the signature, checksums, permissions, known-vulnerable libraries and malware scans. See [how releases are verified](docs/SECURITY_VERIFICATION.md).
+
 ## Features
 
 - Automatic discovery (mDNS `_androidtvremote2._tcp`), plus manual IP entry

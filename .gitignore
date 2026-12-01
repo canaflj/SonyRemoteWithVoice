@@ -44,5 +44,8 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# APK security check output (tool/security/verify_apk.py)
+security-out/
+
 # Widget Preview related
 .widget_preview/
