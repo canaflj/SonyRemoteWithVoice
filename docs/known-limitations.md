@@ -18,7 +18,6 @@ Still to check with the [X75H checklist](x75h-validation-checklist.md). These ar
 | Long-press / key repeat (e.g. hold volume) | The protocol supports START_LONG/END_LONG, but it isn't wired to the UI | Add hold gestures to `KeyButton` |
 | Ollama natural-language interpreter | Deferred at the user's request | Implement `IntentInterpreter` backed by Ollama on a LAN PC (text only, JSON schema output, allowlist) |
 | Offline Whisper recogniser | Large model (40–150 MB) and slow on entry-level phones; the system on-device recogniser is used instead | Implement `SpeechRecognitionService` with whisper.cpp if needed |
-| Release signing key | Needs the owner's keystore | Configure `signingConfigs` in `android/app/build.gradle.kts` |
 
 ## Voice control limits
 

@@ -4,6 +4,10 @@ An ad-free Android phone remote for **Sony BRAVIA and other Android TV / Google 
 
 > **Status: v0.1.0, working on a real Sony BRAVIA X75H** (tested 2026-12-01 with a Samsung Galaxy A14, Android 13). Confirmed on the TV: pairing, all remote buttons, power off and on, keyboard typing, and voice control (volume, opening YouTube and Netflix, YouTube search) with offline English recognition. 146 automated tests pass against a simulated TV. Still to check: automatic reconnection after the app or TV restarts, and the remaining items in [the hardware checklist](docs/x75h-validation-checklist.md). See [known limitations](docs/known-limitations.md).
 
+## Download
+
+**[⬇ Download the latest APK](https://github.com/canaflj/SonyRemoteWithVoice/releases/latest)**. Not sure which file to pick? Choose the **universal** one. Open it on your Android phone and allow "install unknown apps" if Android asks.
+
 ## Features
 
 - Automatic discovery (mDNS `_androidtvremote2._tcp`), plus manual IP entry
@@ -95,7 +99,7 @@ flutter test
 flutter build apk --release --split-per-abi   # app-arm64-v8a-release.apk for most phones
 ```
 
-Release builds are currently signed with the debug key, which is fine for side-loading. Add a real signing config in `android/app/build.gradle.kts` before distributing.
+Release builds are signed with the key named in `android/key.properties`, which is not committed. If that file is missing (for example in a fork), the build falls back to the debug key, which is fine for installing on your own phone.
 
 ### Developing without a TV
 
@@ -122,6 +126,20 @@ This runs the app against an in-memory TV that speaks both protocols. Its pairin
 | [X75H validation checklist](docs/x75h-validation-checklist.md) | Physical test plan and report template |
 | [Troubleshooting](docs/troubleshooting.md) | Common problems and fixes |
 | [Known limitations](docs/known-limitations.md) | What is not implemented or not verified |
+
+## Try it on your TV
+
+Feel free to **fork this repo and test it on your own Android TV or Google TV**. You don't need to ask.
+
+1. Easiest: install the ready-made APK from [Download](#download). Or fork the repo and build it yourself (see [Build](#build)).
+2. Make sure the phone is on the same Wi-Fi network as the TV.
+3. Open the app, tap **Find my TV** and pair with the code shown on your TV.
+
+Please tell me how it went by [opening an issue](https://github.com/canaflj/SonyRemoteWithVoice/issues). Include:
+- your TV brand and model, and your phone's model and Android version
+- what worked and what didn't: buttons, power on/off, keyboard, voice commands
+
+Working models will be added to the [compatibility table](#compatibility). Fixes and improvements are welcome as pull requests.
 
 ## Disclaimer
 

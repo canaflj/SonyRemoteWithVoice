@@ -32,6 +32,6 @@
 3. **Any app on the TV's network can try to pair.** The TV shows the code on screen, so an attacker also needs to see the screen.
 4. **Power-on requires Remote start**, which keeps the TV's network services listening in standby.
 5. **Sony IP Control (not implemented) is unencrypted.** The Pre-Shared Key travels in a plain HTTP header, and Simple IP Control (TCP 20060) has no authentication. If it is ever added, it must be opt-in, off by default, and labelled as unencrypted.
-6. **Release signing.** Builds are currently signed with the debug key. Use a private release key before distributing.
+6. **Release signing.** Published APKs are signed with a private release key that is kept outside the repository. Forks without `android/key.properties` build with the debug key.
 7. **Backup.** Because backups are disabled, a new phone must pair again. This is intentional.
 8. **Rooted phones.** On a rooted phone the Keystore is only as strong as the device's hardware-backed keystore implementation.
