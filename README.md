@@ -58,6 +58,16 @@ This runs the app against an in-memory TV that speaks both protocols. Its pairin
 | [Troubleshooting](docs/troubleshooting.md) | Common problems and fixes |
 | [Known limitations](docs/known-limitations.md) | What is not implemented or not verified |
 
+## Disclaimer
+
+This is an independent, unofficial project for personal use. It is **not affiliated with, endorsed by, or sponsored by Sony or Google**. Sony and BRAVIA are trademarks of Sony Group Corporation. Android, Android TV, Google TV and YouTube are trademarks of Google LLC. Netflix and other app names are trademarks of their respective owners. These names are used only to describe what the app works with.
+
+The app is provided as-is, without warranty (see [LICENSE](LICENSE)). Use it at your own risk.
+
+## License
+
+[MIT](LICENSE) © 2026 canaflj
+
 ## Attribution
 
 The protobuf field numbers for the pairing (`polo.proto`) and remote (`remotemessage.proto`) messages follow the schemas published by the open-source [androidtvremote2](https://github.com/tronikos/androidtvremote2) project (Apache License 2.0). No code from that project is included. The messages are encoded by a small hand-written codec in `lib/data/atv_remote/proto/`.

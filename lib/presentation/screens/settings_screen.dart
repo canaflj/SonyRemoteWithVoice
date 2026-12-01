@@ -110,7 +110,14 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icon(Icons.info_outline),
                 applicationName: 'BRAVIA Remote',
                 applicationVersion: '0.1.0',
+                applicationLegalese: '© 2026 canaflj · MIT License',
                 aboutBoxChildren: [
+                  Text(
+                    'Unofficial app, not affiliated with or endorsed by Sony or Google. '
+                    'Sony and BRAVIA are trademarks of Sony Group Corporation; Android TV '
+                    'and YouTube are trademarks of Google LLC. Provided as-is, without warranty.',
+                  ),
+                  SizedBox(height: 12),
                   Text(
                     'Uses the Android TV Remote protocol v2. Protocol message definitions '
                     'follow the open-source androidtvremote2 project (Apache-2.0).',
