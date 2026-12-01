@@ -1,6 +1,6 @@
 # BRAVIA Remote
 
-An ad-free Android remote for the **Sony BRAVIA X75H** (2020, Android TV) that works over your local Wi-Fi. It speaks the Android TV Remote Protocol v2 directly to the TV. There's no account, no cloud service and no analytics.
+An ad-free Android phone remote for **Sony BRAVIA and other Android TV / Google TV televisions** that works over your local Wi-Fi. It was built and tested on a Sony BRAVIA X75H (2020). It speaks the Android TV Remote Protocol v2 directly to the TV. There's no account, no cloud service and no analytics.
 
 > **Status: v0.1.0, working on a real Sony BRAVIA X75H** (tested 2026-12-01 with a Samsung Galaxy A14, Android 13). Confirmed on the TV: pairing, all remote buttons, power off and on, keyboard typing, and voice control (volume, opening YouTube and Netflix, YouTube search) with offline English recognition. 146 automated tests pass against a simulated TV. Still to check: automatic reconnection after the app or TV restarts, and the remaining items in [the hardware checklist](docs/x75h-validation-checklist.md). See [known limitations](docs/known-limitations.md).
 
@@ -15,11 +15,76 @@ An ad-free Android remote for the **Sony BRAVIA X75H** (2020, Android TV) that w
 - Multiple paired TVs, auto-reconnect, and re-discovery after the TV's IP address changes
 - **Voice control** (mic button): English and Filipino/Taglish commands such as volume, mute, home, back, play/pause/stop, "open YouTube", "search for …" and "turn off the TV" (asks for confirmation first). Recognition runs on the phone; cloud recognition is opt-in.
 
+## Voice commands
+
+Tap the **microphone** at the top of the remote screen and say one command. English, Filipino and Taglish all work. Polite words like *please*, *po*, *naman* and *paki-* are ignored, so "pakihinaan po" works.
+
+| Command | English examples | Filipino / Taglish examples |
+|---|---|---|
+| Volume up | "volume up", "louder", "make it louder", "turn it up", "increase the volume" | "lakasan", "palakasin", "itaas ang volume" |
+| Volume down | "volume down", "quieter", "turn it down", "turn down the TV", "lower the volume" | "hinaan", "pahinain", "ibaba ang volume" |
+| Volume by amount | "volume up 5", "turn it down by two" (up to 10 steps; the default is 3) | "lakasan ng tatlo", "hinaan ng dalawa" |
+| Mute | "mute", "mute the TV", "turn off the sound", "silence" | "i-mute", "patayin ang tunog" |
+| Unmute | "unmute", "turn the sound back on", "sound on" | "ibalik ang tunog", "buksan ang tunog" |
+| Home | "home", "go home", "go to the home screen", "main menu" | |
+| Back | "back", "go back", "previous screen" | "bumalik", "balik" |
+| Play | "play", "resume", "continue", "play the video" | "i-play", "ituloy" |
+| Pause | "pause", "pause the movie", "wait" | "i-pause", "sandali" |
+| Stop | "stop", "stop the music" | "itigil", "ihinto" |
+| Open an app | "open YouTube", "launch Netflix", "go to Disney plus" | "buksan ang YouTube", "pakibuksan ang Netflix" |
+| Search | "search cats on YouTube", "find adobo recipe on YouTube", "play lofi music on YouTube", or just "search cats" while YouTube is open | "hanapin ang sinigang sa YouTube" |
+| Turn off the TV | "turn off the TV", "power off", "switch off the television" (asks Yes/No first) | "patayin ang TV" |
+
+**Apps you can open:** YouTube and Netflix (tested). Prime Video, Disney+, Spotify, YouTube Music, Viu, Plex, Kodi and Google Play Store are in the list but untested. An app opens only if it is installed on the TV.
+
+**Search** works in YouTube from anywhere. For other apps, open and select the app's search box on the TV first, then say "search …".
+
+**Tips:**
+- **Say one command at a time.** "Pause and turn it down" is ignored on purpose, so the app never does half of what you said.
+- **Leave out "for" when searching.** Say "search cats", not "search for cats". "For cats" can be heard as "forecasts".
+- **Check what the app heard.** The words in quotes on the voice panel show what the phone understood. If they're wrong, tap **Speak again**.
+- **Turning the TV on** isn't a voice command. Use the **On** button.
+- Filipino recognition offline needs the phone's Filipino speech pack. Set the language in **Settings → Voice language**.
+
+## Compatibility
+
+### TVs
+
+The app talks to Google's *Android TV Remote Service*, which is built into every Android TV and Google TV. It does not depend on the TV brand or model.
+
+| TV | Status |
+|---|---|
+| Sony BRAVIA X75H (2020, Android TV) | **Tested, works** |
+| Other Sony BRAVIA with **Android TV** (about 2015–2020, e.g. X80H, X85H, X90H, X800G, X950G) | Expected to work, not yet tested |
+| Sony BRAVIA with **Google TV** (2021 and newer, e.g. X80K, X90L, BRAVIA 7/8/9) | Expected to work, not yet tested |
+| Other brands with Android TV or Google TV (TCL, Hisense, Philips, Xiaomi, Nvidia Shield, Chromecast with Google TV, Google TV Streamer) | Expected to work, not yet tested |
+| TVs **without** Android TV / Google TV: older or entry-level Sony BRAVIA running Sony's own system, Samsung (Tizen), LG (webOS), Roku TV, Fire TV | **Will not work** |
+
+**Quick check:** if the TV has the **Google Play Store**, or its settings mention **Android TV** or **Google TV**, it should work.
+
+What may differ between TVs:
+- **Turning on from standby** needs the TV's network standby setting. On Sony it is called *Remote start*; other brands use names like *Wake on network*.
+- **Opening apps by voice** works only for apps installed on that TV.
+
+Tested it on another TV? Please open an issue with the model name and what worked, and it will be added to the table.
+
+### Phones
+
+| Android version | Status |
+|---|---|
+| Android 13 (Samsung Galaxy A14) | **Tested, works** |
+| Android 12, 14, 15, 16 | Expected to work, not yet tested (the app targets Android 16, API 36) |
+| Android 7.0–11 | Remote, touchpad and keyboard expected to work. Voice control works only with **cloud recognition** turned on, because offline recognition needs Android 12 or newer. |
+| Android 17 and later | Expected to work for now. A future update may need to ask for Android's new local-network permission. |
+
+The phone and TV must be on the **same Wi-Fi network** (not a guest network).
+
 ## Requirements
 
-- An Android phone running Android 7.0 (API 24) or later, on the **same Wi-Fi network as the TV**
-- The TV switched on, with Google's *Android TV Remote Service* present (it is preinstalled on Sony Android TVs)
-- For power-on over the network: on the TV, enable **Settings → Network & Internet → Remote start**
+- An Android phone (see above) on the **same Wi-Fi network as the TV**
+- An Android TV or Google TV, switched on
+- For power-on over the network: turn on the TV's network standby setting (Sony: **Settings → Network & Internet → Remote start**)
+- For offline voice control: Android 12 or newer, with the phone's offline speech language pack. The app offers to download it if missing.
 
 ## Build
 
@@ -60,7 +125,7 @@ This runs the app against an in-memory TV that speaks both protocols. Its pairin
 
 ## Disclaimer
 
-This is an independent, unofficial project for personal use. It is **not affiliated with, endorsed by, or sponsored by Sony or Google**. Sony and BRAVIA are trademarks of Sony Group Corporation. Android, Android TV, Google TV and YouTube are trademarks of Google LLC. Netflix and other app names are trademarks of their respective owners. These names are used only to describe what the app works with.
+This is an independent, unofficial project for personal use. It is **not affiliated with, endorsed by, or sponsored by Sony or Google**. Sony and BRAVIA are trademarks of Sony Group Corporation. Android, Android TV, Google TV and YouTube are trademarks of Google LLC. Netflix and the other app, TV and device brand names mentioned here are trademarks of their respective owners. These names are used only to describe what the app works with.
 
 The app is provided as-is, without warranty (see [LICENSE](LICENSE)). Use it at your own risk.
 
