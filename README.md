@@ -2,7 +2,7 @@
 
 An ad-free Android remote for the **Sony BRAVIA X75H** (2020, Android TV) that works over your local Wi-Fi. It speaks the Android TV Remote Protocol v2 directly to the TV. There's no account, no cloud service and no analytics.
 
-> **Status: v0.1.0, not yet validated on real hardware.** The protocol stack passes 44 automated tests against a simulated TV. Compatibility with an actual X75H is only established after [the hardware checklist](docs/x75h-validation-checklist.md) has been run.
+> **Status: v0.1.0, working on a real Sony BRAVIA X75H** (tested 2026-12-01 with a Samsung Galaxy A14, Android 13). Confirmed on the TV: pairing, all remote buttons, power off and on, keyboard typing, and voice control (volume, opening YouTube and Netflix, YouTube search) with offline English recognition. 146 automated tests pass against a simulated TV. Still to check: automatic reconnection after the app or TV restarts, and the remaining items in [the hardware checklist](docs/x75h-validation-checklist.md). See [known limitations](docs/known-limitations.md).
 
 ## Features
 

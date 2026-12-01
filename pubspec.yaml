@@ -1,0 +1,25 @@
+name: bravia_remote
+description: "Local Wi-Fi remote for Sony BRAVIA X75H (Android TV Remote Protocol v2)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # SHA-256 for the pairing secret and certificate fingerprints.
+  crypto: ^3.0.6
+  # Non-secret persistence: paired-device list and user settings.
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # In-memory SharedPreferences backend for repository tests.
+  shared_preferences_platform_interface: ^2.4.1
+
+flutter:
+  uses-material-design: true
