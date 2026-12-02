@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
 
 import '../../domain/entities/remote_key.dart';
 import '../../domain/entities/tv_device.dart';
@@ -226,6 +227,7 @@ class AtvConnectionService implements TvConnectionService, TvRemoteCommandServic
           ),
         );
       case RemoteCurrentAppEvent(:final packageName):
+        if (kDebugMode) debugPrint('[atv] current app: $packageName');
         _emit(_state.copyWith(currentApp: packageName));
       case RemoteImeCountersEvent(:final imeCounter, :final fieldCounter):
         _imeCounter = imeCounter;
@@ -299,6 +301,7 @@ class AtvConnectionService implements TvConnectionService, TvRemoteCommandServic
     if (!_allowedLink.hasMatch(link)) {
       throw const TvException(TvErrorKind.protocol, 'app link not allowed');
     }
+    if (kDebugMode) debugPrint('[atv] launch link: $link');
     try {
       await _requireSession().sendAppLink(link);
     } on TransportException catch (e) {

@@ -15,7 +15,7 @@ const RemoteDeviceInfo clientDeviceInfo = RemoteDeviceInfo(
   model: 'BRAVIA Remote',
   vendor: 'bravia_remote',
   packageName: 'atvremote',
-  appVersion: '0.1.0',
+  appVersion: '0.2.0',
 );
 
 /// One live connection on the remote port (TCP 6466).

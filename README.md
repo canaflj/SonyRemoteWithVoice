@@ -2,7 +2,7 @@
 
 An ad-free Android phone remote for **Sony BRAVIA and other Android TV / Google TV televisions** that works over your local Wi-Fi. It was built and tested on a Sony BRAVIA X75H (2020). It speaks the Android TV Remote Protocol v2 directly to the TV. There's no account, no cloud service and no analytics.
 
-> **Status: v0.1.0, working on a real Sony BRAVIA X75H** (tested 2026-12-01 with a Samsung Galaxy A14, Android 13). Confirmed on the TV: pairing, all remote buttons, power off and on, keyboard typing, and voice control (volume, opening YouTube and Netflix, YouTube search) with offline English recognition. 146 automated tests pass against a simulated TV. Still to check: automatic reconnection after the app or TV restarts, and the remaining items in [the hardware checklist](docs/x75h-validation-checklist.md). See [known limitations](docs/known-limitations.md).
+> **Status: v0.2.0, working on a real Sony BRAVIA X75H** (tested 2026-12-01 and 2026-12-02 with a Samsung Galaxy A14, Android 13). Confirmed on the TV: pairing, all remote buttons, power off and on, keyboard typing, one-tap Netflix, YouTube, Disney+ and Prime Video shortcuts, and voice control (volume, opening apps, YouTube search) with offline English recognition. 148 automated tests pass against a simulated TV. Still to check: automatic reconnection after the app or TV restarts, and the remaining items in [the hardware checklist](docs/x75h-validation-checklist.md). See [known limitations](docs/known-limitations.md).
 
 ## Download
 
@@ -16,10 +16,11 @@ Every release includes `SHA256SUMS.txt`. Starting with v0.2.0, each release must
 - Pairing with the 6-character code shown on the TV
 - D-pad, OK, Back, Home, TV Settings, Input, volume, mute, channel and media keys
 - Power on/off, reported as successful only after the TV confirms it
+- One-tap **Netflix, YouTube, Disney+ and Prime Video** shortcuts, each confirmed by the TV's current-app report
 - Touchpad (swipes become D-pad steps, with adjustable sensitivity)
 - Phone-keyboard text entry into TV text fields
 - Multiple paired TVs, auto-reconnect, and re-discovery after the TV's IP address changes
-- **Voice control** (mic button): English and Filipino/Taglish commands such as volume, mute, home, back, play/pause/stop, "open YouTube", "search for …" and "turn off the TV" (asks for confirmation first). Recognition runs on the phone; cloud recognition is opt-in.
+- **Voice control** (large mic button under the D-pad, which pulses while listening): English and Filipino/Taglish commands such as volume, mute, home, back, play/pause/stop, "open YouTube", "search for …" and "turn off the TV" (asks for confirmation first). Recognition runs on the phone; cloud recognition is opt-in.
 
 ## Voice commands
 
@@ -41,7 +42,7 @@ Tap the **microphone** at the top of the remote screen and say one command. Engl
 | Search | "search cats on YouTube", "find adobo recipe on YouTube", "play lofi music on YouTube", or just "search cats" while YouTube is open | "hanapin ang sinigang sa YouTube" |
 | Turn off the TV | "turn off the TV", "power off", "switch off the television" (asks Yes/No first) | "patayin ang TV" |
 
-**Apps you can open:** YouTube and Netflix (tested). Prime Video, Disney+, Spotify, YouTube Music, Viu, Plex, Kodi and Google Play Store are in the list but untested. An app opens only if it is installed on the TV.
+**Apps you can open:** YouTube, Netflix, Prime Video and Disney+ (tested). The first time, Disney+ may show an "Open with" menu on the TV; choose Disney+ and **Always**. Spotify, YouTube Music, Viu, Plex, Kodi and Google Play Store are in the list but untested, and may not open on some TVs. An app opens only if it is installed on the TV.
 
 **Search** works in YouTube from anywhere. For other apps, open and select the app's search box on the TV first, then say "search …".
 
@@ -145,7 +146,7 @@ Working models will be added to the [compatibility table](#compatibility). Fixes
 
 ## Disclaimer
 
-This is an independent, unofficial project for personal use. It is **not affiliated with, endorsed by, or sponsored by Sony or Google**. Sony and BRAVIA are trademarks of Sony Group Corporation. Android, Android TV, Google TV and YouTube are trademarks of Google LLC. Netflix and the other app, TV and device brand names mentioned here are trademarks of their respective owners. These names are used only to describe what the app works with.
+This is an independent, unofficial project for personal use. It is **not affiliated with, endorsed by, or sponsored by Sony or Google**. Sony and BRAVIA are trademarks of Sony Group Corporation. Android, Android TV, Google TV and YouTube are trademarks of Google LLC. Netflix and the other app, TV and device brand names mentioned here are trademarks of their respective owners. These names are used only to describe what the app works with. The Netflix, YouTube, Disney+ and Prime Video logos on the app-shortcut buttons belong to Netflix, Inc., Google LLC, Disney Enterprises, Inc. and Amazon.com, Inc. respectively; they are shown only to identify which app each button opens.
 
 The app is provided as-is, without warranty (see [LICENSE](LICENSE)). Use it at your own risk.
 

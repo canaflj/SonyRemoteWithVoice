@@ -51,14 +51,14 @@ const List<TvApp> tvAppRegistry = [
     id: 'prime_video',
     displayName: 'Prime Video',
     aliases: ['prime video', 'amazon prime', 'amazon prime video', 'prime'],
-    launchLink: 'market://launch?id=com.amazon.amazonvideo.livingroom',
+    launchLink: 'https://app.primevideo.com',
     packages: {'com.amazon.amazonvideo.livingroom'},
   ),
   TvApp(
     id: 'disney_plus',
     displayName: 'Disney+',
     aliases: ['disney plus', 'disney+', 'disney'],
-    launchLink: 'market://launch?id=com.disney.disneyplus',
+    launchLink: 'https://www.disneyplus.com',
     packages: {'com.disney.disneyplus'},
   ),
   TvApp(

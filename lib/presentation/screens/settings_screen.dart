@@ -109,7 +109,7 @@ class SettingsScreen extends StatelessWidget {
               const AboutListTile(
                 icon: Icon(Icons.info_outline),
                 applicationName: 'BRAVIA Remote',
-                applicationVersion: '0.1.0',
+                applicationVersion: '0.2.0',
                 applicationLegalese: '© 2026 canaflj · MIT License',
                 aboutBoxChildren: [
                   Text(

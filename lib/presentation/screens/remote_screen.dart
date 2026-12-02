@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../app/app_scope.dart';
 import '../../domain/entities/remote_key.dart';
 import '../../domain/entities/tv_session_state.dart';
+import '../../domain/voice/tv_app.dart';
+import '../../domain/voice/voice_command_executor.dart';
+import '../../domain/voice/voice_intent.dart';
 import '../voice/voice_sheet.dart';
 import '../widgets/common.dart';
 import '../widgets/dpad.dart';
@@ -31,11 +34,6 @@ class RemoteScreen extends StatelessWidget {
           appBar: AppBar(
             title: Text(device?.name ?? 'BRAVIA Remote', overflow: TextOverflow.ellipsis),
             actions: [
-              IconButton(
-                tooltip: 'Voice control',
-                icon: const Icon(Icons.mic_none),
-                onPressed: () => showVoiceSheet(context),
-              ),
               IconButton(
                 tooltip: 'Touchpad',
                 icon: const Icon(Icons.touch_app_outlined),
@@ -68,6 +66,8 @@ class RemoteScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const _PowerRow(),
+                const SizedBox(height: 16),
+                const _AppShortcuts(),
                 const SizedBox(height: 24),
                 const Center(child: DPad()),
                 const SizedBox(height: 24),
@@ -75,7 +75,7 @@ class RemoteScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     KeyButton(remoteKey: RemoteKey.back, icon: Icons.arrow_back, label: 'Back'),
-                    KeyButton(remoteKey: RemoteKey.home, icon: Icons.home_outlined, label: 'Home'),
+                    _MicButton(),
                     KeyButton(
                       remoteKey: RemoteKey.settings,
                       icon: Icons.settings_outlined,
@@ -133,6 +133,27 @@ class _PowerRow extends StatelessWidget {
   );
 }
 
+/// Voice control, right under the D-pad where the thumb already is. Larger
+/// than the keys around it and in the accent colour so it is easy to find.
+class _MicButton extends StatelessWidget {
+  const _MicButton();
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: 'Voice control',
+    child: SizedBox.square(
+      dimension: 76,
+      child: IconButton.filled(
+        onPressed: () {
+          context.settings.tapFeedback();
+          showVoiceSheet(context);
+        },
+        icon: const Icon(Icons.mic, size: 36, semanticLabel: 'Voice control'),
+      ),
+    ),
+  );
+}
+
 class _VolumeAndChannel extends StatelessWidget {
   const _VolumeAndChannel({required this.volume});
 
@@ -154,7 +175,15 @@ class _VolumeAndChannel extends StatelessWidget {
             label: 'Volume down',
           ),
         ),
-        const KeyButton(remoteKey: RemoteKey.mute, icon: Icons.volume_off_outlined, label: 'Mute'),
+        // Home sits above Mute in the gap between the two rockers.
+        const _Rocker(
+          up: KeyButton(remoteKey: RemoteKey.home, icon: Icons.home_outlined, label: 'Home'),
+          down: KeyButton(
+            remoteKey: RemoteKey.mute,
+            icon: Icons.volume_off_outlined,
+            label: 'Mute',
+          ),
+        ),
         const _Rocker(
           label: 'Channel',
           up: KeyButton(
@@ -174,9 +203,11 @@ class _VolumeAndChannel extends StatelessWidget {
 }
 
 class _Rocker extends StatelessWidget {
-  const _Rocker({required this.label, required this.up, required this.down});
+  const _Rocker({this.label, required this.up, required this.down});
 
-  final String label;
+  /// Shown between the buttons. Without one, the same space is kept empty so
+  /// the buttons line up with the labelled rockers beside it.
+  final String? label;
   final Widget up;
   final Widget down;
 
@@ -186,7 +217,10 @@ class _Rocker extends StatelessWidget {
       up,
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Text(label, style: Theme.of(context).textTheme.labelMedium),
+        child: ExcludeSemantics(
+          excluding: label == null,
+          child: Text(label ?? '', style: Theme.of(context).textTheme.labelMedium),
+        ),
       ),
       down,
     ],
@@ -215,5 +249,78 @@ class _MediaRow extends StatelessWidget {
         size: 56,
       ),
     ],
+  );
+}
+
+/// One-tap buttons for the most-used streaming apps, shown with each brand's
+/// own logo. They go through the same path as "open Netflix" by voice, so the
+/// result is confirmed by the TV's current-app report rather than assumed.
+class _AppShortcuts extends StatelessWidget {
+  const _AppShortcuts();
+
+  /// Each logo sits on the tile its brand uses it on, painted top to bottom
+  /// (one colour is a plain tile; Disney+ uses its app icon's blue gradient).
+  static const _shortcuts = [
+    (id: 'netflix', logo: 'assets/brands/netflix.png', tile: [Colors.black, Colors.black]),
+    (id: 'youtube', logo: 'assets/brands/youtube.png', tile: [Colors.white, Colors.white]),
+    (
+      id: 'disney_plus',
+      logo: 'assets/brands/disney_plus.png',
+      tile: [Color(0xFF0B0C2A), Color(0xFF1F3F96)],
+    ),
+    (id: 'prime_video', logo: 'assets/brands/prime_video.png', tile: [Colors.white, Colors.white]),
+  ];
+
+  Future<void> _open(BuildContext context, TvApp app) async {
+    context.settings.tapFeedback();
+    final deps = context.deps;
+    showMessage(context, 'Opening ${app.displayName}…');
+    final outcome = await VoiceCommandExecutor(
+      commands: deps.commands,
+      connection: deps.connection,
+    ).execute(OpenAppIntent(app));
+    if (context.mounted) showMessage(context, outcome.message);
+  }
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (final (i, s) in _shortcuts.indexed) ...[
+        if (i > 0) const SizedBox(width: 8),
+        Expanded(child: _logoTile(context, tvAppRegistry.firstWhere((a) => a.id == s.id), s)),
+      ],
+    ],
+  );
+
+  Widget _logoTile(
+    BuildContext context,
+    TvApp app,
+    ({String id, String logo, List<Color> tile}) s,
+  ) => Tooltip(
+    message: 'Open ${app.displayName}',
+    child: Material(
+      type: MaterialType.transparency,
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: s.tile,
+          ),
+        ),
+        child: InkWell(
+          onTap: () => _open(context, app),
+          child: SizedBox(
+            height: 56,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              child: Image.asset(s.logo, fit: BoxFit.contain, semanticLabel: app.displayName),
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }

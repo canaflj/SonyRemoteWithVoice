@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app/app_scope.dart';
 import '../../domain/voice/rule_interpreter.dart';
 import '../../domain/voice/voice_command_executor.dart';
+import 'pulsing_mic.dart';
 import 'voice_controller.dart';
 
 /// Opens the voice sheet and starts listening immediately (the tap on the
@@ -40,7 +41,6 @@ class VoicePanel extends StatelessWidget {
     builder: (context, _) {
       final c = controller;
       final text = Theme.of(context).textTheme;
-      final colors = Theme.of(context).colorScheme;
       final listening = c.phase == VoicePhase.listening;
       final (String status, IconData icon) = switch (c.phase) {
         VoicePhase.idle => ('Tap the microphone to speak', Icons.mic_none),
@@ -61,16 +61,12 @@ class VoicePanel extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Center(
+                child: PulsingMic(active: listening, icon: icon, size: 64),
+              ),
               Semantics(
                 liveRegion: true,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(icon, size: 28, color: listening ? colors.primary : null),
-                    const SizedBox(width: 8),
-                    Text(status, style: text.titleMedium),
-                  ],
-                ),
+                child: Text(status, textAlign: TextAlign.center, style: text.titleMedium),
               ),
               const SizedBox(height: 16),
               Text(

@@ -22,6 +22,11 @@ Future<void> pumpFor(WidgetTester tester, Duration total) async {
 void main() {
   testWidgets('first run: discover, pair with code, use the remote', (tester) async {
     SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty();
+    // A typical phone screen (393 x 873 logical pixels), so the whole remote fits.
+    tester.view
+      ..physicalSize = const Size(1080, 2400)
+      ..devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
     final deps = AppDependencies.create(useMockTv: true);
     await tester.pumpWidget(
       AppScope(
@@ -57,6 +62,11 @@ void main() {
     await tester.tap(find.byTooltip('Volume up'));
     await pumpFor(tester, const Duration(seconds: 1));
     expect(find.text('Volume 11'), findsOneWidget);
+
+    // App shortcut: opens Netflix and confirms it from the TV's report.
+    await tester.tap(find.byTooltip('Open Netflix'));
+    await pumpFor(tester, const Duration(seconds: 1));
+    expect(find.text('Opened Netflix'), findsOneWidget);
 
     // Futures only complete while the fake clock is pumped.
     final saved = deps.devices.all();

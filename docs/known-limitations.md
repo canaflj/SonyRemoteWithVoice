@@ -1,4 +1,4 @@
-# Known limitations (v0.1.0)
+# Known limitations (v0.2.0)
 
 ## Hardware verification status
 
@@ -21,7 +21,7 @@ Still to check with the [X75H checklist](x75h-validation-checklist.md). These ar
 
 ## Voice control limits
 
-- **Installed apps cannot be listed** over the Android TV Remote protocol, and Sony's API that can list them is off on this TV. Voice can open only apps in the built-in registry (`lib/domain/voice/tv_app.dart`). Success is reported only when the TV shows that app in front. YouTube and Netflix links are confirmed on the X75H; the other registry entries are untested.
+- **Installed apps cannot be listed** over the Android TV Remote protocol, and Sony's API that can list them is off on this TV. Voice can open only apps in the built-in registry (`lib/domain/voice/tv_app.dart`). Success is reported only when the TV shows that app in front. YouTube, Netflix, Prime Video (`https://app.primevideo.com`) and Disney+ (`https://www.disneyplus.com`) links are confirmed on the X75H. The first time, Disney+ may show Android's "Open with" menu; choose Disney+ and **Always**. The X75H ignores `market://launch?id=…` links, which the other registry entries (Spotify, YouTube Music, Viu, Plex, Kodi, Play Store) still use, so those may not open.
 - **Voice search** types into a TV search box that is already open, or uses YouTube's results link ("search … on YouTube"). Other apps need their search box opened first.
 - **Filipino recognition** works offline only if the phone has (or can download) an on-device fil-PH model. Otherwise it needs cloud recognition to be allowed.
 - Only one command per phrase. "Pause and turn it down" is rejected on purpose.
