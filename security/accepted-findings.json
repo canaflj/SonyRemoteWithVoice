@@ -3,6 +3,8 @@
   "hosts": {
     "www.youtube.com": "App registry: deep link the TV opens for 'open YouTube' (sent to the TV, never fetched by the phone).",
     "www.netflix.com": "App registry: deep link the TV opens for 'open Netflix' (sent to the TV, never fetched by the phone).",
+    "app.primevideo.com": "App registry: deep link the TV opens for 'open Prime Video' and the Prime Video shortcut (sent to the TV, never fetched by the phone). Added v0.2.0 on 2026-12-02.",
+    "www.disneyplus.com": "App registry: deep link the TV opens for 'open Disney+' and the Disney+ shortcut (sent to the TV, never fetched by the phone). Added v0.2.0 on 2026-12-02.",
     "api.flutter.dev": "Flutter framework error/help text. Not contacted.",
     "docs.flutter.dev": "Flutter framework and engine error/help text. Not contacted.",
     "pub.dev": "Flutter framework error/help text. Not contacted.",
